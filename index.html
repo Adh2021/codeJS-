@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PocketJS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>PocketJS Offline IDE</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">&lt;/&gt;</span>
+      <div>
+        <strong>PocketJS</strong>
+        <small id="projectNameLabel">Untitled Project</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="runBtn" class="primary">Run</button>
+      <button id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace">
+      <nav class="tabs" aria-label="Editor files">
+        <button class="tab active" data-file="html">index.html</button>
+        <button class="tab" data-file="css">style.css</button>
+        <button class="tab" data-file="js">script.js</button>
+      </nav>
+
+      <div class="editor-shell">
+        <div id="lineNumbers" class="line-numbers" aria-hidden="true">1</div>
+        <textarea id="editor" spellcheck="false" autocapitalize="off"
+          autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+        <div id="autocomplete" class="autocomplete hidden" role="listbox"></div>
+      </div>
+
+      <div class="editor-toolbar">
+        <button data-insert="  ">Tab</button>
+        <button data-insert="{">{
+        </button>
+        <button data-insert="}">}</button>
+        <button data-insert="(">(</button>
+        <button data-insert=")">)</button>
+        <button data-insert=";">;</button>
+        <button id="undoBtn">Undo</button>
+        <button id="redoBtn">Redo</button>
+      </div>
+    </section>
+
+    <section class="output-panel">
+      <div class="output-tabs">
+        <button class="output-tab active" data-panel="preview">Preview</button>
+        <button class="output-tab" data-panel="console">Console</button>
+        <button id="clearConsoleBtn" class="push-right">Clear</button>
+      </div>
+      <iframe id="preview" title="Live preview" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+      <pre id="console" class="hidden" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer hidden" aria-label="Project menu">
+    <div class="drawer-header">
+      <strong>Project Menu</strong>
+      <button id="closeMenuBtn">✕</button>
+    </div>
+
+    <label>
+      Project name
+      <input id="projectNameInput" maxlength="40" placeholder="My Project">
+    </label>
+
+    <div class="menu-grid">
+      <button id="newProjectBtn">New</button>
+      <button id="saveProjectBtn">Save</button>
+      <button id="saveAsBtn">Save As</button>
+      <button id="deleteProjectBtn" class="danger">Delete</button>
+      <button id="exportBtn">Export</button>
+      <button id="importBtn">Import</button>
+    </div>
+
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+
+    <h3>Saved projects</h3>
+    <div id="projectList" class="project-list"></div>
+
+    <div class="settings">
+      <label class="row">
+        <span>Auto-run preview</span>
+        <input id="autoRunToggle" type="checkbox" checked>
+      </label>
+      <label class="row">
+        <span>Font size</span>
+        <input id="fontSizeRange" type="range" min="12" max="24" value="16">
+      </label>
+      <label class="row">
+        <span>Word wrap</span>
+        <input id="wordWrapToggle" type="checkbox" checked>
+      </label>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
